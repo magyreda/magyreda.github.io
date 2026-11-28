@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magy Reda — Photography</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Manrope:wght@400;500;600&display=swap">
+<style>
+/* VOICE: quiet, premium, few words — the frames speak
+   IDEA: a darkroom — scenes "develop", frames pull back, colour gets graded live
+   PICTURE: Magy's photographs in film strips; interactive reveals for AI and colour
+   COLOUR and TYPE: warm graphite grey + off-white/beige text, no other hue; Cormorant Garamond + Amiri for the Arabic word, Manrope for small text
+   LAYOUT: hero triptych, three chapters as film strips, then Imagine لو, Beyond the frame, Colour, Contact */
+:root{--gut:calc(max(0px,(100vw - 1240px)/2) + max(5vw,16px));--bg:#2f2e2c;--bg2:#383735;--deep:#252422;--ink:#ece6dc;--mute:#b3aa9b;--line:#4a4845;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.02;margin:0;text-wrap:balance}
+h2{font-size:clamp(40px,5.4vw,72px)}
+.ar{font-family:"Aref Ruqaa",Amiri,serif;font-weight:700}
+.lo{margin:0;line-height:0}
+.lo img{width:clamp(260px,46vw,620px);height:auto}
+.lo .en{font-style:italic}
+.lo .lw{font-family:"Aref Ruqaa",Amiri,serif;font-weight:700;font-size:1.35em;line-height:.6;position:relative;top:.06em;color:var(--ink);padding:0 .08em;border-bottom:1px solid var(--mute)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(64px,9vw,140px) 0}
+.kick{font-size:13px;color:var(--mute);margin-top:14px;max-width:46ch}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)}
+nav{position:sticky;top:0;z-index:30;background:rgba(47,46,44,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:58px}
+nav .logo{font:500 26px/1 "Cormorant Garamond",serif;text-decoration:none;margin-right:auto;white-space:nowrap;flex:none}
+nav .links{display:flex;gap:20px;font-size:13px;overflow-x:auto;scrollbar-width:none}
+nav .links a{text-decoration:none;color:var(--mute);white-space:nowrap;padding:8px 0}
+nav .links a:hover,nav .links a:focus-visible{color:var(--ink)}
+button{font:inherit;color:inherit}
+.pill{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:13px;color:var(--ink)}
+.pill:hover{border-color:var(--mute)}
+.pill:focus-visible,a:focus-visible,figure:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+/* hero */
+.hero{position:relative;background:var(--deep)}
+.trip{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:4px;height:min(92vh,900px)}
+.trip img{width:100%;height:100%;object-fit:cover}
+.trip img:first-child{object-position:50% 45%}
+.hero .t{position:absolute;inset:auto 0 0;padding:clamp(28px,6vw,80px) 0;background:linear-gradient(transparent,rgba(30,29,27,.9) 60%)}
+.hero h1{font-size:clamp(64px,12vw,176px);line-height:.86;letter-spacing:-.02em}
+.hero h1 span{font-style:italic}
+.hero p{color:var(--mute);margin-top:18px;font-size:14px;letter-spacing:.01em}
+/* film strips */
+.chap{border-top:1px solid var(--line);padding:clamp(40px,6vw,72px) 0}
+.chap:first-of-type{border-top:0}
+.chap .head h3{font-size:clamp(30px,3.4vw,44px)}
+.chap .head span{color:var(--mute);font-size:13px}
+.ctrl{display:flex;gap:8px}
+.swipe{display:none;font-size:12px;color:var(--mute)}
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 var(--gut);scroll-padding:0 var(--gut)}
+.strip::-webkit-scrollbar{display:none}
+.strip figure{flex:none;margin:0;scroll-snap-align:start;cursor:zoom-in}
+.strip img{height:clamp(300px,62vh,620px);width:auto}
+.strip figcaption{font-size:11px;color:var(--mute);margin-top:8px;letter-spacing:.04em}
+.strip .div{flex:none;scroll-snap-align:start;width:clamp(200px,22vw,300px);height:clamp(300px,62vh,620px);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end;padding:24px}
+.strip .div span{font-size:12px;color:var(--mute)}
+.strip .div b{font:500 clamp(32px,3vw,44px)/1 "Cormorant Garamond",serif}
+/* imagine */
+.imagine{background:var(--deep)}
+.stage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.dev{position:relative;overflow:hidden;background:#000;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.dev img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dev .m{opacity:0;filter:blur(14px) brightness(1.9) contrast(.7);transform:scale(1.03);transition:opacity 1.3s ease,filter 1.6s ease,transform 1.8s ease}
+.dev.on .m{opacity:1;filter:none;transform:none}
+.dev .grain{position:absolute;inset:-50%;opacity:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");mix-blend-mode:overlay;transition:opacity 1.4s}
+.dev.go .grain{opacity:.55;animation:gr .4s steps(3) infinite}
+@keyframes gr{50%{transform:translate(4%,-3%)}}
+.dev .st{position:absolute;left:14px;bottom:14px;font-size:12px;background:rgba(20,19,18,.6);padding:6px 12px;border-radius:99px;pointer-events:none}
+.side h3{font-size:clamp(30px,3.2vw,42px)}
+.side p{color:var(--mute);margin:12px 0 26px;max-width:36ch}
+.hold{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 26px;border-radius:999px;border:1px solid var(--ink);background:transparent;cursor:pointer;font-size:14px;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.hold i{width:10px;height:10px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 0 rgba(236,230,220,.5);animation:pulse 2s infinite}
+.hold[aria-pressed=true]{background:var(--ink);color:var(--deep)}.hold[aria-pressed=true] i{background:var(--deep);animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 12px rgba(236,230,220,0)}100%{box-shadow:0 0 0 0 rgba(236,230,220,0)}}
+.thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:28px;max-width:620px}
+.thumbs button{padding:0;border:0;background:none;cursor:pointer;opacity:.45;transition:opacity .3s;text-align:left}
+.thumbs button[aria-current=true],.thumbs button:hover{opacity:1}
+.thumbs img{width:100%;aspect-ratio:1;object-fit:cover}
+.thumbs span{display:block;font-size:12px;color:var(--mute);margin-top:6px}
+/* beyond */
+.pull{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000;transition:aspect-ratio .4s}
+.pull img{width:100%;height:100%;object-fit:cover}
+.pull .box{position:absolute;outline:1.5px dashed var(--ink);outline-offset:-1px;box-shadow:0 0 0 100vmax rgba(37,36,34,1);transition:box-shadow 2.2s cubic-bezier(.6,0,.2,1) .4s}
+.pull.open .box{box-shadow:0 0 0 100vmax rgba(37,36,34,0)}
+.pull .lab{position:absolute;top:12px;font-size:12px;padding:5px 11px;border-radius:99px;background:rgba(20,19,18,.6)}
+.pull .lab.o{left:10px;top:10px;white-space:nowrap}
+.xt{display:flex;gap:8px;flex-wrap:wrap}.xt button{padding:0;border:1px solid transparent;background:none;cursor:pointer;opacity:.5;width:84px;height:56px}.xt button[aria-current=true]{opacity:1;border-color:var(--ink)}.xt img{width:100%;height:100%;object-fit:cover}
+.pull .lab.a{right:12px;opacity:0;transition:opacity .8s 2s}.pull.open .lab.a{opacity:1}
+.brow{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:14px;flex-wrap:wrap}
+.brow span{color:var(--mute);font-size:13px}
+/* compare */
+.cmp{position:relative;overflow:hidden;background:#000;user-select:none;touch-action:pan-y}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .b{clip-path:inset(0 calc(100% - var(--p,50%)) 0 0)}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--p,50%);width:1px;background:var(--ink);pointer-events:none}
+.cmp .bar::after{content:"";position:absolute;top:50%;left:50%;width:42px;height:42px;margin:-21px;border-radius:50%;border:1px solid var(--ink);background:rgba(30,29,27,.45);backdrop-filter:blur(4px)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp input:focus-visible+.bar::after{outline:2px solid var(--ink);outline-offset:3px}
+.tag{position:absolute;top:12px;font-size:11px;background:rgba(20,19,18,.6);padding:5px 10px;border-radius:99px;pointer-events:none}
+.tag.l{left:12px}.tag.r{right:12px}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cap{font-size:12px;color:var(--mute);margin-top:8px}
+.preset{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.preset .rest{display:grid;gap:16px;align-content:start}
+.preset .rest img{width:100%}
+.note{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px;margin-top:8px}
+.note b{font:500 24px "Cormorant Garamond",serif}
+.note span{color:var(--mute);font-size:13px;max-width:44ch}
+.about .ab{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.abimg img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:60% 50%}
+.abt h2{margin-bottom:22px}
+.abt p{color:var(--mute);font-size:clamp(16px,1.4vw,18px);line-height:1.7;margin-top:14px;max-width:46ch}
+.abt p:first-of-type{color:var(--ink);font:italic 500 clamp(22px,2.2vw,28px)/1.3 "Cormorant Garamond",serif}
+.abt .sig{color:var(--ink);font:italic 500 clamp(20px,1.8vw,24px)/1.35 "Cormorant Garamond",serif;margin-top:22px}
+.facts{list-style:none;padding:0;margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.facts li{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--ink)}
+/* contact */
+.ct{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.cbtn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--deep);text-decoration:none;font-size:14px;font-weight:500;overflow-wrap:anywhere}
+.cbtn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.cbtn:hover{opacity:.9}
+.end{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--deep)}
+.end img{width:100%;height:100%;min-height:420px;max-height:720px;object-fit:cover;object-position:55% 40%}
+.end .t{padding:clamp(36px,6vw,96px);display:flex;flex-direction:column;justify-content:center;gap:16px}
+.end .t p{color:var(--mute);max-width:34ch}
+footer{padding:22px 0;font-size:12px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh;color:var(--ink)}
+dialog::backdrop{background:rgba(24,23,22,.96)}
+dialog img{max-width:96vw;max-height:86vh;width:auto}
+dialog .bar2{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:12px;color:var(--mute)}
+.rv{opacity:0;transform:translateY(16px);transition:opacity 1s,transform 1s}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.rv{opacity:1;transform:none}.dev .m,.pull .box,.rv{transition:none}html{scroll-behavior:auto}}
+@media(max-width:860px){.stage,.end,.preset,.about .ab{grid-template-columns:1fr}.cgrid{grid-template-columns:1fr}.pull{aspect-ratio:4/3}}
+@media(max-width:600px){.strip .div{height:52vh}.trip{grid-template-columns:1fr 1fr;height:78vh}.trip img:nth-child(3){display:none}nav .logo{font-size:22px}nav .links{display:none}.trip img:first-child{object-position:50% 45%}.ctrl{display:none}.swipe{display:block}.strip img{height:52vh}.thumbs{gap:6px}.thumbs span{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+ <a class="logo" href="#top">Magy Reda</a>
+ <div class="links"><a href="#work">Work</a><a href="#imagine">Imagine <span class="ar">لو</span></a><a href="#beyond">Beyond</a><a href="#colour">Colour</a><a href="#about">About</a></div>
+</div></nav>
+
+<header class="hero" id="top">
+ <div class="trip">
+  <img src="manial-portrait.jpg" alt="A gilded portrait frame inside Manial Palace">
+  <img src="manial-fountain.jpg" alt="Marble fountain under a blue-tiled arch, Manial Palace">
+  <img src="citadel-window.jpg" alt="Portrait before a wrought-iron window">
+ </div>
+ <div class="t"><div class="wrap">
+  <h1>Magy <span>Reda</span></h1>
+  <p>Photography &amp; Cinematography</p>
+ </div></div>
+</header>
+
+<section class="band" id="work" style="padding-bottom:0">
+ <div id="chapters"></div>
+</section>
+
+<section class="band imagine" id="imagine"><div class="wrap">
+ <div class="head"><div><h2 class="lo"><img src="imagine-lo.png" alt="Imagine لو"></h2><p class="kick">We shot these rooms empty. Now picture someone in them.</p></div></div>
+ <div class="stage rv">
+  <div class="dev" id="dev" style="aspect-ratio:3/2"><img class="e" id="devE" alt=""><img class="m" id="devM" alt=""><div class="grain"></div><span class="st" id="devS">Empty frame</span></div>
+  <div class="side">
+   <h3 id="sceneT"></h3>
+   <p id="sceneP"></p>
+   <button class="hold" id="hold" aria-pressed="false"><i></i><span>Press &amp; hold to imagine</span></button>
+  </div>
+ </div>
+ <div class="thumbs" id="thumbs"></div>
+</div></section>
+
+<section class="band" id="beyond"><div class="wrap">
+ <div class="head"><div><h2>Beyond the frame</h2><p class="kick">The dashed line is the photo as it was shot. Everything outside it, we built.</p></div></div>
+ <div class="pull rv" id="pull"><img id="pullImg" alt=""><div class="box" id="pullBox"><span class="lab o">Original frame</span></div><span class="lab a">Extended</span></div>
+ <div class="brow"><div class="xt" id="xthumbs"></div></div>
+</div></section>
+
+<section class="band" id="colour" style="background:var(--bg2)"><div class="wrap">
+ <div class="head"><div><h2>The grade</h2><p class="kick">Drag across each frame — straight out of camera, then finished.</p></div></div>
+ <div class="cgrid" id="cgrid"></div>
+ <div class="preset rv">
+  <div id="pmain"></div>
+  <div class="rest" id="prest"></div>
+  <div class="note"><b>One look, the whole night</b><span>One frame graded by hand, saved as a preset, applied to the set.</span></div>
+ </div>
+</div></section>
+
+<section class="band about" id="about"><div class="wrap ab">
+ <div class="abimg"><img src="at-behind.jpg" alt="Behind the scenes on the atelier shoot" loading="lazy"></div>
+ <div class="abt">
+  <h2>Hi, I'm Magy Reda.</h2>
+  <p>A photographer who learned to see through a cinema lens.</p>
+  <p>My background is in cinematography and filmmaking — lighting a scene, reading a room, and finding the frame before the moment happens. A wedding is where all of that matters most, and it's where I want to grow.</p>
+  <p>I'm looking to join a photography team and learn the wedding day from the inside — second shooting, assisting, editing, whatever the day needs. I bring a trained eye, steady hands and the patience to get it right.</p>
+  <ul class="facts"><li>Cinematography &amp; film</li><li>Light · Composition · Colour grading</li><li>Ready to second-shoot &amp; assist</li></ul>
+  <p class="sig">I'd love the chance to show you what I can do on your next wedding.</p>
+ </div>
+</div></section>
+
+<section class="end" id="contact">
+ <img src="at-bead.jpg" alt="The designer hand-beading the gown" loading="lazy">
+ <div class="t">
+  <h2>Let's tell the next story together.</h2>
+  <p>Magy Reda · Photography · Cinematography · Film</p>
+  <div class="ct">
+   <a class="cbtn" href="mailto:magyreda0155@gmail.com">magyreda0155@gmail.com</a>
+   <a class="cbtn ghost" href="https://www.instagram.com/magy.reda/" target="_blank" rel="noopener">Instagram · @magy.reda</a>
+  </div>
+ </div>
+</section>
+<footer><div class="wrap"><span>© Magy Reda</span><span>All photographs by Magy Reda</span></div></footer>
+
+<dialog id="lb"><img id="lbi" alt=""><div class="bar2"><span id="lbc"></span><button class="pill" id="lbx">Close</button></div></dialog>
+
+<script>
+{
+const CH=[
+ ['The atelier','From sketch to gown',[['at-sketch'],['at-pattern'],['at-chalk'],['at-profile'],['at-behind'],['at-reveal']]],
+ ['The dress','Bridal couture',[['bride-curtain'],['train'],['fitting'],['gown-front'],['corset'],['glove'],['ring-hand']]],
+ ['Faces','Portraits',[['profile'],['citadel-window'],['girl1-after'],['girl2-after'],['dumbo-2'],['selfie-park']]],
+ ['Cairo','Streets & palaces',[['citadel-globes'],['yashica'],['sombrero-smoke'],['chandelier-after'],['manial-lamp'],['manial-arch']]]];
+const host=document.getElementById('chapters');
+host.innerHTML=CH.map(([t,s,fs],k)=>{const real=fs.filter(f=>f[0]!='|');let n=0;return `<div class="chap rv"><div class="wrap head"><div><h3>${t}</h3><span>${s}</span></div><span class="swipe">Swipe →</span><div class="ctrl"><button class="pill" data-s="${k}" data-d="-1" aria-label="Previous">←</button><button class="pill" data-s="${k}" data-d="1" aria-label="Next">→</button></div></div><div class="strip" id="s${k}" tabindex="0" aria-label="${t}">${fs.map(f=>{if(f[0]=='|')return `<div class="div"><span>${f[1]}</span><b>${f[2]}</b></div>`;n++;return `<figure data-f="${f[0]}" data-c="${t}" tabindex="0"><img src="${f[0]}.jpg" alt="${t}, frame ${n}" loading="lazy"><figcaption>${String(n).padStart(2,'0')} / ${String(real.length).padStart(2,'0')}</figcaption></figure>`}).join('')}</div></div>`}).join('');
+host.addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b){const s=document.getElementById('s'+b.dataset.s);s.scrollBy({left:+b.dataset.d*s.clientWidth*.7,behavior:'smooth'});return}const f=e.target.closest('figure');if(f)openLb(f)});
+host.addEventListener('keydown',e=>{const f=e.target.closest('figure');if(f&&e.key=='Enter'){openLb(f)}if(e.target.classList.contains('strip')&&(e.key=='ArrowRight'||e.key=='ArrowLeft')){e.preventDefault();e.target.scrollBy({left:(e.key=='ArrowRight'?1:-1)*e.target.clientWidth*.7,behavior:'smooth'})}});
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi');
+function openLb(f){lbi.src=`${f.dataset.f}.jpg`;lbi.alt=f.dataset.c;document.getElementById('lbc').textContent=f.dataset.c;lb.showModal()}
+document.getElementById('lbx').onclick=()=>lb.close();lb.addEventListener('click',e=>{if(e.target==lb)lb.close()});
+
+/* Imagine لو */
+const SC=[['citadel-globes-wide','3/2','The colonnade','Winter light, a slow walk under the globes.'],['manial-salon','3/2','The salon','Gilded frames, window light — an engagement.'],['manial-fountain','2/3','The fountain hall','Marble, cobalt tiles, one look up.']];
+const dev=document.getElementById('dev'),E=document.getElementById('devE'),M=document.getElementById('devM'),S=document.getElementById('devS'),hold=document.getElementById('hold'),th=document.getElementById('thumbs');
+th.innerHTML=SC.map(([f,a,t],i)=>`<button data-i="${i}" aria-current="${i==0}"><img src="${f}.jpg" alt="" loading="lazy"><span>${t}</span></button>`).join('');
+let cur=0;
+const setOn=v=>{dev.classList.toggle('on',v);hold.setAttribute('aria-pressed',v);S.textContent=v?'Imagined with AI':'Empty frame';if(v){dev.classList.add('go');clearTimeout(dev._t);dev._t=setTimeout(()=>dev.classList.remove('go'),1500)}};
+const show=i=>{cur=i;const [f,a,t,p]=SC[i];setOn(false);dev.style.aspectRatio=a;const [rw,rh]=a.split('/').map(Number);dev.style.width=`min(100%, calc(78vh * ${rw/rh}))`;dev.style.marginInline='auto';E.src=`${f}.jpg`;E.alt=t+', empty';M.src=`ai-${f}.jpg`;M.alt=t+', with a model in a white dress';document.getElementById('sceneT').textContent=t;document.getElementById('sceneP').textContent=p;th.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b.dataset.i==i))};
+show(0);
+th.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+let held=false,timer;
+let skip=false;
+const down=e=>{e.preventDefault();held=false;if(dev.classList.contains('on')){skip=true;setOn(false);return}skip=false;timer=setTimeout(()=>held=true,250);setOn(true)};
+const up=()=>{clearTimeout(timer);if(skip){skip=false;return}if(held)setOn(false)};
+[hold,dev].forEach(el=>{el.addEventListener('pointerdown',down);el.addEventListener('pointerup',up);el.addEventListener('pointerleave',()=>{if(held){held=false;setOn(false)}})});
+hold.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();setOn(!dev.classList.contains('on'))}});
+hold.addEventListener('contextmenu',e=>e.preventDefault());dev.addEventListener('contextmenu',e=>e.preventDefault());
+
+/* Beyond */
+const pull=document.getElementById('pull');
+const XS=[['x-colonnade','citadel-globes','3198/1800',[.2342,.1083,.5553,.6578],'The colonnade, as an establishing shot'],['x-window','citadel-window','3/2',[.2775,0,.4442,1],'Before the iron window, made wide']];
+const PI=document.getElementById('pullImg'),PB=document.getElementById('pullBox'),xt=document.getElementById('xthumbs');
+xt.innerHTML=XS.map(([x,o,a,b,t],i)=>`<button data-i="${i}" aria-current="${i==0}" aria-label="${t}"><img src="${o}.jpg" alt="" loading="lazy"></button>`).join('');
+const play=()=>{pull.classList.remove('open');setTimeout(()=>pull.classList.add('open'),700)};
+const showX=i=>{const [x,o,a,b,t]=XS[i];pull.style.aspectRatio=a;PI.src=`ai-${x}.jpg`;PI.alt=t;Object.assign(PB.style,{left:b[0]*100+'%',top:b[1]*100+'%',width:b[2]*100+'%',height:b[3]*100+'%'});xt.querySelectorAll('button').forEach(e=>e.setAttribute('aria-current',e.dataset.i==i));if(pull.classList.contains('seen'))play()};
+showX(0);
+xt.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showX(+b.dataset.i)});
+
+
+/* Colour */
+const cmp=(b,a,lb,la,ar,alt)=>`<div class="cmp" style="aspect-ratio:${ar}"><img src="${a}.jpg" alt="${alt}, ${la}" loading="lazy"><img class="b" src="${b}.jpg" alt="${alt}, ${lb}" loading="lazy"><input type="range" min="0" max="100" value="50" aria-label="Compare ${lb} and ${la}"><div class="bar"></div><span class="tag l">${lb}</span><span class="tag r">${la}</span></div>`;
+document.getElementById('cgrid').innerHTML=[['girl1-before','girl1-after','10/7','Between the columns'],['girl2-before','girl2-after','10/7','Waiting'],['chandelier-before','chandelier-after','10/7','Under the chandeliers']].map(([b,a,r,t])=>`<div class="rv">${cmp(b,a,'Before','After',r,t)}<div class="cap">${t}</div></div>`).join('');
+document.getElementById('pmain').innerHTML=cmp('dumbo-before','dumbo-after','Before','Graded','16/9','Night portrait');
+document.getElementById('prest').innerHTML=['dumbo-2','dumbo-3'].map(f=>`<div><img src="${f}.jpg" alt="Same night, preset applied" loading="lazy"><div class="cap">Preset applied</div></div>`).join('');
+document.querySelectorAll('.cmp input').forEach(i=>{const set=()=>i.parentNode.style.setProperty('--p',i.value+'%');i.oninput=set;set()});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');if(e.target.id=='pull'){pull.classList.add('seen');setTimeout(()=>pull.classList.add('open'),300)}if(e.target.classList.contains('stage')&&!dev._hint){dev._hint=1;setTimeout(()=>{setOn(true);setTimeout(()=>setOn(false),2600)},700)}io.unobserve(e.target)}),{threshold:.35});
+document.querySelectorAll('.rv').forEach(r=>io.observe(r));
+}
+</script>
+</body>
+</html>
