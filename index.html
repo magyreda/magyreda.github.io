@@ -55,10 +55,10 @@ button{font:inherit;color:inherit}
 .chap .head span{color:var(--mute);font-size:13px}
 .ctrl{display:flex;gap:8px}
 .swipe{display:none;font-size:12px;color:var(--mute)}
-.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 var(--gut);scroll-padding:0 var(--gut)}
+.strip{display:flex;align-items:center;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 var(--gut);scroll-padding:0 var(--gut)}
 .strip::-webkit-scrollbar{display:none}
 .strip figure{flex:none;margin:0;scroll-snap-align:start;cursor:zoom-in}
-.strip img{height:clamp(300px,62vh,620px);width:auto}
+.strip img{height:min(clamp(300px,62vh,620px),calc(86vw * var(--r)));width:auto;aspect-ratio:1/var(--r)}
 .strip figcaption{font-size:11px;color:var(--mute);margin-top:8px;letter-spacing:.04em}
 .strip .div{flex:none;scroll-snap-align:start;width:clamp(200px,22vw,300px);height:clamp(300px,62vh,620px);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end;padding:24px}
 .strip .div span{font-size:12px;color:var(--mute)}
@@ -88,7 +88,9 @@ button{font:inherit;color:inherit}
 /* beyond */
 .pull{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000;transition:aspect-ratio .4s}
 .pull img{width:100%;height:100%;object-fit:cover}
-.pull .box{position:absolute;outline:1.5px dashed var(--ink);outline-offset:-1px;box-shadow:0 0 0 100vmax rgba(37,36,34,1);transition:box-shadow 2.2s cubic-bezier(.6,0,.2,1) .4s}
+.pull .box{position:absolute;box-shadow:0 0 0 100vmax rgba(37,36,34,1);transition:box-shadow 2.2s cubic-bezier(.6,0,.2,1) .4s}
+.pull .box::before{content:"";position:absolute;inset:0;border:1.5px dashed var(--ink);pointer-events:none}
+.pull.noT .box,.pull.noT .lab.a{transition:none}
 .pull.open .box{box-shadow:0 0 0 100vmax rgba(37,36,34,0)}
 .pull .lab{position:absolute;top:12px;font-size:12px;padding:5px 11px;border-radius:99px;background:rgba(20,19,18,.6)}
 .pull .lab.o{left:10px;top:10px;white-space:nowrap}
@@ -140,7 +142,7 @@ dialog .bar2{display:flex;justify-content:space-between;align-items:center;margi
 .rv{opacity:0;transform:translateY(16px);transition:opacity 1s,transform 1s}.rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}.rv{opacity:1;transform:none}.dev .m,.pull .box,.rv{transition:none}html{scroll-behavior:auto}}
 @media(max-width:860px){.stage,.end,.preset,.about .ab{grid-template-columns:1fr}.cgrid{grid-template-columns:1fr}.pull{aspect-ratio:4/3}}
-@media(max-width:600px){.strip .div{height:52vh}.trip{grid-template-columns:1fr 1fr;height:78vh}.trip img:nth-child(3){display:none}nav .logo{font-size:22px}nav .links{display:none}.trip img:first-child{object-position:50% 45%}.ctrl{display:none}.swipe{display:block}.strip img{height:52vh}.thumbs{gap:6px}.thumbs span{display:none}}
+@media(max-width:600px){.strip .div{height:52vh}.trip{grid-template-columns:1fr 1fr;height:78vh}.trip img:nth-child(3){display:none}nav .logo{font-size:22px}nav .links{display:none}.trip img:first-child{object-position:50% 45%}.ctrl{display:none}.swipe{display:block}.strip img{height:min(56vh,calc(88vw * var(--r)))}.thumbs{gap:6px}.thumbs span{display:none}}
 </style>
 </head>
 <body>
@@ -228,8 +230,11 @@ const CH=[
  ['The dress','Bridal couture',[['bride-curtain'],['train'],['fitting'],['gown-front'],['corset'],['glove'],['ring-hand']]],
  ['Faces','Portraits',[['profile'],['citadel-window'],['girl1-after'],['girl2-after'],['dumbo-2'],['selfie-park']]],
  ['Cairo','Streets & palaces',[['citadel-globes'],['yashica'],['sombrero-smoke'],['chandelier-after'],['manial-lamp'],['manial-arch']]]];
+const RT={"profile": 0.6667, "girl1-after": 0.7144, "gown-front": 1.4008, "sombrero-smoke": 0.6667, "at-chalk": 0.5625, "chandelier-after": 0.6667, "citadel-window": 1.5, "bride-curtain": 1.5, "corset": 1.5, "ring-hand": 1.5, "at-sketch": 0.5625, "fitting": 1.4008, "at-reveal": 0.5625, "girl2-after": 0.7144, "dumbo-2": 0.5628, "yashica": 0.6667, "at-behind": 0.5625, "citadel-globes": 0.6667, "manial-arch": 1.5, "manial-lamp": 1.5, "at-profile": 0.5625, "at-pattern": 0.5625, "selfie-park": 0.5628, "train": 1.5, "glove": 1.5};
 const host=document.getElementById('chapters');
-host.innerHTML=CH.map(([t,s,fs],k)=>{const real=fs.filter(f=>f[0]!='|');let n=0;return `<div class="chap rv"><div class="wrap head"><div><h3>${t}</h3><span>${s}</span></div><span class="swipe">Swipe →</span><div class="ctrl"><button class="pill" data-s="${k}" data-d="-1" aria-label="Previous">←</button><button class="pill" data-s="${k}" data-d="1" aria-label="Next">→</button></div></div><div class="strip" id="s${k}" tabindex="0" aria-label="${t}">${fs.map(f=>{if(f[0]=='|')return `<div class="div"><span>${f[1]}</span><b>${f[2]}</b></div>`;n++;return `<figure data-f="${f[0]}" data-c="${t}" tabindex="0"><img src="${f[0]}.jpg" alt="${t}, frame ${n}" loading="lazy"><figcaption>${String(n).padStart(2,'0')} / ${String(real.length).padStart(2,'0')}</figcaption></figure>`}).join('')}</div></div>`}).join('');
+host.innerHTML=CH.map(([t,s,fs],k)=>{const real=fs.filter(f=>f[0]!='|');let n=0;return `<div class="chap rv"><div class="wrap head"><div><h3>${t}</h3><span>${s}</span></div><span class="swipe">Swipe →</span><div class="ctrl"><button class="pill" data-s="${k}" data-d="-1" aria-label="Previous">←</button><button class="pill" data-s="${k}" data-d="1" aria-label="Next">→</button></div></div><div class="strip" id="s${k}" tabindex="0" aria-label="${t}">${fs.map(f=>{if(f[0]=='|')return `<div class="div"><span>${f[1]}</span><b>${f[2]}</b></div>`;n++;return `<figure data-f="${f[0]}" data-c="${t}" tabindex="0"><img src="${f[0]}.jpg" style="--r:${RT[f[0]]}" alt="${t}, frame ${n}" loading="lazy"><figcaption>${String(n).padStart(2,'0')} / ${String(real.length).padStart(2,'0')}</figcaption></figure>`}).join('')}</div></div>`}).join('');
+const toStart=()=>host.querySelectorAll('.strip').forEach(x=>{x.style.scrollSnapType='none';x.scrollLeft=0;requestAnimationFrame(()=>x.style.scrollSnapType='')});
+toStart();addEventListener('load',toStart);addEventListener('pageshow',toStart);
 host.addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b){const s=document.getElementById('s'+b.dataset.s);s.scrollBy({left:+b.dataset.d*s.clientWidth*.7,behavior:'smooth'});return}const f=e.target.closest('figure');if(f)openLb(f)});
 host.addEventListener('keydown',e=>{const f=e.target.closest('figure');if(f&&e.key=='Enter'){openLb(f)}if(e.target.classList.contains('strip')&&(e.key=='ArrowRight'||e.key=='ArrowLeft')){e.preventDefault();e.target.scrollBy({left:(e.key=='ArrowRight'?1:-1)*e.target.clientWidth*.7,behavior:'smooth'})}});
 const lb=document.getElementById('lb'),lbi=document.getElementById('lbi');
@@ -242,7 +247,7 @@ const dev=document.getElementById('dev'),E=document.getElementById('devE'),M=doc
 th.innerHTML=SC.map(([f,a,t],i)=>`<button data-i="${i}" aria-current="${i==0}"><img src="${f}.jpg" alt="" loading="lazy"><span>${t}</span></button>`).join('');
 let cur=0;
 const setOn=v=>{dev.classList.toggle('on',v);hold.setAttribute('aria-pressed',v);S.textContent=v?'Imagined with AI':'Empty frame';if(v){dev.classList.add('go');clearTimeout(dev._t);dev._t=setTimeout(()=>dev.classList.remove('go'),1500)}};
-const show=i=>{cur=i;const [f,a,t,p]=SC[i];setOn(false);dev.style.aspectRatio=a;const [rw,rh]=a.split('/').map(Number);dev.style.width=`min(100%, calc(78vh * ${rw/rh}))`;dev.style.marginInline='auto';E.src=`${f}.jpg`;E.alt=t+', empty';M.src=`ai-${f}.jpg`;M.alt=t+', with a model in a white dress';document.getElementById('sceneT').textContent=t;document.getElementById('sceneP').textContent=p;th.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b.dataset.i==i))};
+const show=i=>{cur=i;const [f,a,t,p]=SC[i];setOn(false);dev.style.aspectRatio=a;const [rw,rh]=a.split('/').map(Number);dev.style.width=`min(100%, calc(${matchMedia('(max-width:860px)').matches?60:78}vh * ${rw/rh}))`;dev.style.marginInline='auto';E.src=`${f}.jpg`;E.alt=t+', empty';M.src=`ai-${f}.jpg`;M.alt=t+', with a model in a white dress';document.getElementById('sceneT').textContent=t;document.getElementById('sceneP').textContent=p;th.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b.dataset.i==i))};
 show(0);
 th.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
 let held=false,timer;
@@ -258,8 +263,10 @@ const pull=document.getElementById('pull');
 const XS=[['x-colonnade','citadel-globes','3198/1800',[.2342,.1083,.5553,.6578],'The colonnade, as an establishing shot'],['x-window','citadel-window','3/2',[.2775,0,.4442,1],'Before the iron window, made wide']];
 const PI=document.getElementById('pullImg'),PB=document.getElementById('pullBox'),xt=document.getElementById('xthumbs');
 xt.innerHTML=XS.map(([x,o,a,b,t],i)=>`<button data-i="${i}" aria-current="${i==0}" aria-label="${t}"><img src="${o}.jpg" alt="" loading="lazy"></button>`).join('');
-const play=()=>{pull.classList.remove('open');setTimeout(()=>pull.classList.add('open'),700)};
-const showX=i=>{const [x,o,a,b,t]=XS[i];pull.style.aspectRatio=a;PI.src=`ai-${x}.jpg`;PI.alt=t;Object.assign(PB.style,{left:b[0]*100+'%',top:b[1]*100+'%',width:b[2]*100+'%',height:b[3]*100+'%'});xt.querySelectorAll('button').forEach(e=>e.setAttribute('aria-current',e.dataset.i==i));if(pull.classList.contains('seen'))play()};
+let pv=false,tok=0;
+const closeNow=()=>{pull.classList.add('noT');pull.classList.remove('open');void pull.offsetWidth;pull.classList.remove('noT')};
+const play=()=>{const k=++tok;closeNow();(PI.decode?PI.decode():Promise.resolve()).catch(()=>{}).then(()=>{setTimeout(()=>{if(k==tok&&pv)pull.classList.add('open')},1200)})};
+const showX=i=>{const [x,o,a,b,t]=XS[i];pull.style.aspectRatio=a;{const [rw,rh]=a.split('/').map(Number);pull.style.width=`min(100%, calc((100vh - 140px) * ${rw/rh}))`;pull.style.marginInline='auto'}PI.src=`ai-${x}.jpg`;PI.alt=t;Object.assign(PB.style,{left:b[0]*100+'%',top:b[1]*100+'%',width:b[2]*100+'%',height:b[3]*100+'%'});xt.querySelectorAll('button').forEach(e=>e.setAttribute('aria-current',e.dataset.i==i));closeNow();if(pv)play()};
 showX(0);
 xt.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showX(+b.dataset.i)});
 
@@ -271,8 +278,13 @@ document.getElementById('pmain').innerHTML=cmp('dumbo-before','dumbo-after','Bef
 document.getElementById('prest').innerHTML=['dumbo-2','dumbo-3'].map(f=>`<div><img src="${f}.jpg" alt="Same night, preset applied" loading="lazy"><div class="cap">Preset applied</div></div>`).join('');
 document.querySelectorAll('.cmp input').forEach(i=>{const set=()=>i.parentNode.style.setProperty('--p',i.value+'%');i.oninput=set;set()});
 
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');if(e.target.id=='pull'){pull.classList.add('seen');setTimeout(()=>pull.classList.add('open'),300)}if(e.target.classList.contains('stage')&&!dev._hint){dev._hint=1;setTimeout(()=>{setOn(true);setTimeout(()=>setOn(false),2600)},700)}io.unobserve(e.target)}),{threshold:.35});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target)}),{threshold:.35});
 document.querySelectorAll('.rv').forEach(r=>io.observe(r));
+/* Beyond plays each time the frame is properly on screen */
+new IntersectionObserver(es=>es.forEach(e=>{if(e.intersectionRatio>=.6&&!pv){pv=true;play()}else if(e.intersectionRatio<.15&&pv){pv=false;tok++;closeNow()}}),{threshold:[0,.15,.6]}).observe(pull);
+/* Imagine: show the empty room first, then develop once, only after it has been seen and both images are ready */
+let ht;new IntersectionObserver(es=>es.forEach(e=>{if(e.intersectionRatio>=.7&&!dev._hint){Promise.all([E,M].map(i=>i.decode?i.decode().catch(()=>{}):0)).then(()=>{ht=setTimeout(()=>{if(dev._hint)return;dev._hint=1;setOn(true);setTimeout(()=>{if(dev._hint==1)setOn(false)},2600)},1800)})}else if(e.intersectionRatio<.7)clearTimeout(ht)}),{threshold:[0,.7]}).observe(dev);
+['pointerdown','keydown'].forEach(t=>[hold,dev,th].forEach(el=>el.addEventListener(t,()=>{clearTimeout(ht);dev._hint=2})));
 }
 </script>
 </body>
