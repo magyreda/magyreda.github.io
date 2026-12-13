@@ -41,13 +41,16 @@ button{font:inherit;color:inherit}
 .pill:focus-visible,a:focus-visible,figure:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 /* hero */
 .hero{position:relative;background:var(--deep)}
-.trip{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:4px;height:min(92vh,900px)}
-.trip img{width:100%;height:100%;object-fit:cover}
-.trip img:first-child{object-position:50% 45%}
-.hero .t{position:absolute;inset:auto 0 0;padding:clamp(28px,6vw,80px) 0;background:linear-gradient(transparent,rgba(30,29,27,.9) 60%)}
-.hero h1{font-size:clamp(64px,12vw,176px);line-height:.86;letter-spacing:-.02em}
+.hero{background:#000;height:min(100svh,980px);min-height:560px;overflow:hidden}
+.hero .ph{position:absolute;top:0;bottom:0;right:max(0px,(100vw - 1240px)/2);width:min(56%,720px)}
+.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;-webkit-mask-image:linear-gradient(to right,transparent,#000 30%,#000 88%,transparent);mask-image:linear-gradient(to right,transparent,#000 30%,#000 88%,transparent)}
+.hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,transparent 45%,rgba(0,0,0,.7) 72%,#000 96%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(#000,var(--bg));pointer-events:none}
+.hero .t{position:absolute;inset:auto 0 0;padding:0 0 clamp(90px,10vw,130px);z-index:2}
+.hero h1{font-size:clamp(78px,12.5vw,196px);line-height:.84;letter-spacing:-.02em}
 .hero h1 span{font-style:italic}
-.hero p{color:var(--mute);margin-top:18px;font-size:14px;letter-spacing:.01em}
+.hero .roles{color:var(--ink);margin-top:22px;font-size:clamp(14px,1.3vw,17px);letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+.hero .school{color:var(--mute);margin-top:10px;font-size:clamp(12px,1.05vw,14px);letter-spacing:.06em;font-weight:400}
 /* film strips */
 .chap{border-top:1px solid var(--line);padding:clamp(40px,6vw,72px) 0}
 .chap:first-of-type{border-top:0}
@@ -116,11 +119,15 @@ button{font:inherit;color:inherit}
 .note{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px;margin-top:8px}
 .note b{font:500 24px "Cormorant Garamond",serif}
 .note span{color:var(--mute);font-size:13px;max-width:44ch}
-.about .ab{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:center}
-.abimg img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:60% 50%}
+.about .ab{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,80px);align-items:start}
+.abimg{grid-column:1/-1;margin:0 0 clamp(8px,2vw,24px)}
+@media(max-width:860px){.abimg{margin:0 calc(-1 * max(5vw,16px)) 8px}}
+.abimg img{width:100%;aspect-ratio:2.35/1;object-fit:cover;object-position:50% 45%;-webkit-mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent),linear-gradient(to bottom,transparent,#000 16%,#000 70%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent),linear-gradient(to bottom,transparent,#000 16%,#000 70%,transparent);mask-composite:intersect}
+
 .abt h2{margin-bottom:22px}
+.abt>p:first-child{margin-top:0}
 .abt p{color:var(--mute);font-size:clamp(16px,1.4vw,18px);line-height:1.7;margin-top:14px;max-width:46ch}
-.abt p:first-of-type{color:var(--ink);font:italic 500 clamp(22px,2.2vw,28px)/1.3 "Cormorant Garamond",serif}
+.abt p:first-child{color:var(--ink);font:italic 500 clamp(22px,2.2vw,28px)/1.3 "Cormorant Garamond",serif}
 .abt .sig{color:var(--ink);font:italic 500 clamp(20px,1.8vw,24px)/1.35 "Cormorant Garamond",serif;margin-top:22px}
 .facts{list-style:none;padding:0;margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
 .facts li{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--ink)}
@@ -141,31 +148,39 @@ dialog img{max-width:96vw;max-height:86vh;width:auto}
 dialog .bar2{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:12px;color:var(--mute)}
 .rv{opacity:0;transform:translateY(16px);transition:opacity 1s,transform 1s}.rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}.rv{opacity:1;transform:none}.dev .m,.pull .box,.rv{transition:none}html{scroll-behavior:auto}}
-@media(max-width:860px){.stage,.end,.preset,.about .ab{grid-template-columns:1fr}.cgrid{grid-template-columns:1fr}.pull{aspect-ratio:4/3}}
-@media(max-width:600px){.strip .div{height:52vh}.trip{grid-template-columns:1fr 1fr;height:78vh}.trip img:nth-child(3){display:none}nav .logo{font-size:22px}nav .links{display:none}.trip img:first-child{object-position:50% 45%}.ctrl{display:none}.swipe{display:block}.strip img{height:min(56vh,calc(88vw * var(--r)))}.thumbs{gap:6px}.thumbs span{display:none}}
+@media(max-width:860px){.abimg img{aspect-ratio:16/10}.abt h2{margin-bottom:0}.stage,.end,.preset,.about .ab{grid-template-columns:1fr}.cgrid{grid-template-columns:1fr}.pull{aspect-ratio:4/3}}
+@media(max-width:860px){.hero .ph{left:0;right:0;width:auto}.hero .ph img{-webkit-mask-image:none;mask-image:none;object-position:50% 20%}.hero .ph::after{background:linear-gradient(to bottom,transparent 38%,rgba(0,0,0,.75) 62%,#000 84%)}}
+@media(max-width:600px){.strip .div{height:52vh}nav .logo{font-size:22px}nav .links{display:none}.ctrl{display:none}.swipe{display:block}.strip img{height:min(56vh,calc(88vw * var(--r)))}.thumbs{gap:6px}.thumbs span{display:none}}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
  <a class="logo" href="#top">Magy Reda</a>
- <div class="links"><a href="#work">Work</a><a href="#imagine">Imagine <span class="ar">لو</span></a><a href="#beyond">Beyond</a><a href="#colour">Colour</a><a href="#about">About</a></div>
+ <div class="links"><a href="#work">Work</a><a href="#colour">Colour</a><a href="#imagine">Imagine <span class="ar">لو</span></a><a href="#beyond">Beyond</a><a href="#about">About</a></div>
 </div></nav>
 
 <header class="hero" id="top">
- <div class="trip">
-  <img src="manial-portrait.jpg" alt="A gilded portrait frame inside Manial Palace">
-  <img src="manial-fountain.jpg" alt="Marble fountain under a blue-tiled arch, Manial Palace">
-  <img src="citadel-window.jpg" alt="Portrait before a wrought-iron window">
- </div>
+ <div class="ph"><img src="magy-hero.jpg" alt="Magy Reda holding her camera in the studio"></div>
  <div class="t"><div class="wrap">
   <h1>Magy <span>Reda</span></h1>
-  <p>Photography &amp; Cinematography</p>
+  <p class="roles">Photographer · Cinematographer · Filmmaker</p>
+  <p class="school">Applied Arts Student — Cinema Department</p>
  </div></div>
 </header>
 
 <section class="band" id="work" style="padding-bottom:0">
  <div id="chapters"></div>
 </section>
+
+<section class="band" id="colour" style="background:var(--bg2)"><div class="wrap">
+ <div class="head"><div><h2>The grade</h2><p class="kick">Drag across each frame — straight out of camera, then finished.</p></div></div>
+ <div class="cgrid" id="cgrid"></div>
+ <div class="preset rv">
+  <div id="pmain"></div>
+  <div class="rest" id="prest"></div>
+  <div class="note"><b>One look, the whole night</b><span>One frame graded by hand, saved as a preset, applied to the set.</span></div>
+ </div>
+</div></section>
 
 <section class="band imagine" id="imagine"><div class="wrap">
  <div class="head"><div><h2 class="lo"><img src="imagine-lo.png" alt="Imagine لو"></h2><p class="kick">We shot these rooms empty. Now picture someone in them.</p></div></div>
@@ -186,20 +201,10 @@ dialog .bar2{display:flex;justify-content:space-between;align-items:center;margi
  <div class="brow"><div class="xt" id="xthumbs"></div></div>
 </div></section>
 
-<section class="band" id="colour" style="background:var(--bg2)"><div class="wrap">
- <div class="head"><div><h2>The grade</h2><p class="kick">Drag across each frame — straight out of camera, then finished.</p></div></div>
- <div class="cgrid" id="cgrid"></div>
- <div class="preset rv">
-  <div id="pmain"></div>
-  <div class="rest" id="prest"></div>
-  <div class="note"><b>One look, the whole night</b><span>One frame graded by hand, saved as a preset, applied to the set.</span></div>
- </div>
-</div></section>
-
 <section class="band about" id="about"><div class="wrap ab">
- <div class="abimg"><img src="at-behind.jpg" alt="Behind the scenes on the atelier shoot" loading="lazy"></div>
+ <div class="abimg"><img src="at-reveal.jpg" alt="The designer facing the finished gown" loading="lazy"></div>
+ <div class="abt abh"><h2>Hi, I'm Magy Reda.</h2></div>
  <div class="abt">
-  <h2>Hi, I'm Magy Reda.</h2>
   <p>A photographer who learned to see through a cinema lens.</p>
   <p>My background is in cinematography and filmmaking — lighting a scene, reading a room, and finding the frame before the moment happens. A wedding is where all of that matters most, and it's where I want to grow.</p>
   <p>I'm looking to join a photography team and learn the wedding day from the inside — second shooting, assisting, editing, whatever the day needs. I bring a trained eye, steady hands and the patience to get it right.</p>
@@ -226,11 +231,11 @@ dialog .bar2{display:flex;justify-content:space-between;align-items:center;margi
 <script>
 {
 const CH=[
- ['The atelier','From sketch to gown',[['at-sketch'],['at-pattern'],['at-chalk'],['at-profile'],['at-behind'],['at-reveal']]],
- ['The dress','Bridal couture',[['bride-curtain'],['train'],['fitting'],['gown-front'],['corset'],['glove'],['ring-hand']]],
- ['Faces','Portraits',[['profile'],['citadel-window'],['girl1-after'],['girl2-after'],['dumbo-2'],['selfie-park']]],
- ['Cairo','Streets & palaces',[['citadel-globes'],['yashica'],['sombrero-smoke'],['chandelier-after'],['manial-lamp'],['manial-arch']]]];
-const RT={"profile": 0.6667, "girl1-after": 0.7144, "gown-front": 1.4008, "sombrero-smoke": 0.6667, "at-chalk": 0.5625, "chandelier-after": 0.6667, "citadel-window": 1.5, "bride-curtain": 1.5, "corset": 1.5, "ring-hand": 1.5, "at-sketch": 0.5625, "fitting": 1.4008, "at-reveal": 0.5625, "girl2-after": 0.7144, "dumbo-2": 0.5628, "yashica": 0.6667, "at-behind": 0.5625, "citadel-globes": 0.6667, "manial-arch": 1.5, "manial-lamp": 1.5, "at-profile": 0.5625, "at-pattern": 0.5625, "selfie-park": 0.5628, "train": 1.5, "glove": 1.5};
+ ['The atelier','Photography, lighting and color grading',[['at-sketch'],['at-pattern'],['at-chalk'],['at-profile'],['at-behind'],['at-reveal']]],
+ ['The dress','Photography, lighting and color grading',[['bride-curtain'],['train'],['fitting'],['gown-front'],['corset'],['glove'],['ring-hand']]],
+ ['Faces','Portraits',[['girl1-after'],['girl2-after'],['curly-front'],['curly-side'],['citadel-window'],['dumbo-2']]],
+ ['Cairo','Streets & palaces',[['citadel-globes'],['yashica'],['sombrero-smoke'],['sultan-arch'],['sultan-dome'],['chandelier-after'],['manial-lamp'],['manial-portrait-cairo'],['manial-arch']]]];
+const RT={"at-sketch": 0.5625, "at-pattern": 0.5625, "at-chalk": 0.5625, "at-profile": 0.5625, "at-behind": 0.5625, "at-reveal": 0.5625, "bride-curtain": 1.5, "train": 1.5, "fitting": 1.4008, "gown-front": 1.4008, "corset": 1.5, "glove": 1.5, "ring-hand": 1.5, "girl1-after": 0.7144, "girl2-after": 0.7144, "curly-front": 0.6667, "curly-side": 0.6663, "citadel-window": 1.5, "dumbo-2": 0.5628, "citadel-globes": 0.6667, "yashica": 0.6667, "sombrero-smoke": 0.6667, "sultan-arch": 1.5009, "sultan-dome": 1.5009, "chandelier-after": 0.6667, "manial-lamp": 1.5, "manial-portrait-cairo": 1.5009, "manial-arch": 1.5};
 const host=document.getElementById('chapters');
 host.innerHTML=CH.map(([t,s,fs],k)=>{const real=fs.filter(f=>f[0]!='|');let n=0;return `<div class="chap rv"><div class="wrap head"><div><h3>${t}</h3><span>${s}</span></div><span class="swipe">Swipe →</span><div class="ctrl"><button class="pill" data-s="${k}" data-d="-1" aria-label="Previous">←</button><button class="pill" data-s="${k}" data-d="1" aria-label="Next">→</button></div></div><div class="strip" id="s${k}" tabindex="0" aria-label="${t}">${fs.map(f=>{if(f[0]=='|')return `<div class="div"><span>${f[1]}</span><b>${f[2]}</b></div>`;n++;return `<figure data-f="${f[0]}" data-c="${t}" tabindex="0"><img src="${f[0]}.jpg" style="--r:${RT[f[0]]}" alt="${t}, frame ${n}" loading="lazy"><figcaption>${String(n).padStart(2,'0')} / ${String(real.length).padStart(2,'0')}</figcaption></figure>`}).join('')}</div></div>`}).join('');
 const toStart=()=>host.querySelectorAll('.strip').forEach(x=>{x.style.scrollSnapType='none';x.scrollLeft=0;requestAnimationFrame(()=>x.style.scrollSnapType='')});
