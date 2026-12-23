@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!-- v9 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -43,12 +42,12 @@ button{font:inherit;color:inherit}
 /* hero */
 .hero{position:relative;background:var(--deep)}
 .hero{background:#000;height:min(100svh,980px);min-height:560px;overflow:hidden}
-.hero .ph{position:absolute;top:0;bottom:0;right:max(0px,(100vw - 1240px)/2);width:min(56%,720px)}
-.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;-webkit-mask-image:linear-gradient(to right,transparent,#000 30%,#000 88%,transparent);mask-image:linear-gradient(to right,transparent,#000 30%,#000 88%,transparent)}
-.hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,transparent 45%,rgba(0,0,0,.7) 72%,#000 96%)}
+.hero .ph{position:absolute;top:0;bottom:0;right:max(0px,(100vw - 1240px)/2);width:min(46%,620px)}
+.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 0;-webkit-mask-image:linear-gradient(to right,transparent,#000 30%,#000 88%,transparent);mask-image:linear-gradient(to right,transparent,#000 30%,#000 88%,transparent)}
+.hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,transparent 72%,rgba(0,0,0,.6) 88%,#000 100%)}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(#000,var(--bg));pointer-events:none}
 .hero .t{position:absolute;inset:auto 0 0;padding:0 0 clamp(90px,10vw,130px);z-index:2}
-.hero h1{font-size:clamp(78px,12.5vw,196px);line-height:.84;letter-spacing:-.02em}
+.hero h1{font-size:clamp(78px,10vw,150px);line-height:.84;letter-spacing:-.02em}
 .hero h1 span{font-style:italic}
 .hero .roles{color:var(--ink);margin-top:22px;font-size:clamp(14px,1.3vw,17px);letter-spacing:.14em;text-transform:uppercase;font-weight:500}
 .hero .school{color:var(--mute);margin-top:10px;font-size:clamp(12px,1.05vw,14px);letter-spacing:.06em;font-weight:400}
@@ -137,9 +136,10 @@ button{font:inherit;color:inherit}
 .cbtn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--deep);text-decoration:none;font-size:14px;font-weight:500;overflow-wrap:anywhere}
 .cbtn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .cbtn:hover{opacity:.9}
-.end{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--deep)}
+.end{display:block;background:var(--deep);text-align:center}
 .end img{width:100%;height:100%;min-height:420px;max-height:720px;object-fit:cover;object-position:55% 40%}
-.end .t{padding:clamp(36px,6vw,96px);display:flex;flex-direction:column;justify-content:center;gap:16px}
+.end .t{padding:clamp(72px,10vw,150px) max(5vw,16px);display:flex;flex-direction:column;align-items:center;gap:16px;max-width:900px;margin:0 auto}
+.end .ct{justify-content:center}
 .end .t p{color:var(--mute);max-width:34ch}
 footer{padding:22px 0;font-size:12px;color:var(--mute)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -150,7 +150,7 @@ dialog .bar2{display:flex;justify-content:space-between;align-items:center;margi
 .rv{opacity:0;transform:translateY(16px);transition:opacity 1s,transform 1s}.rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}.rv{opacity:1;transform:none}.dev .m,.pull .box,.rv{transition:none}html{scroll-behavior:auto}}
 @media(max-width:860px){.abimg img{aspect-ratio:16/10}.abt h2{margin-bottom:0}.stage,.end,.preset,.about .ab{grid-template-columns:1fr}.cgrid{grid-template-columns:1fr}.pull{aspect-ratio:4/3}}
-@media(max-width:860px){.hero .ph{left:0;right:0;width:auto}.hero .ph img{-webkit-mask-image:none;mask-image:none;object-position:50% 20%}.hero .ph::after{background:linear-gradient(to bottom,transparent 38%,rgba(0,0,0,.75) 62%,#000 84%)}}
+@media(max-width:860px){.hero .ph{left:0;right:0;width:auto;bottom:170px}.hero .ph img{-webkit-mask-image:none;mask-image:none;object-position:50% 0}.hero .ph::after{background:linear-gradient(to bottom,transparent 72%,rgba(0,0,0,.6) 88%,#000 100%)}}
 @media(max-width:600px){.strip .div{height:52vh}nav .logo{font-size:22px}nav .links{display:none}.ctrl{display:none}.swipe{display:block}.strip img{height:min(56vh,calc(88vw * var(--r)))}.thumbs{gap:6px}.thumbs span{display:none}}
 </style>
 </head>
@@ -215,7 +215,6 @@ dialog .bar2{display:flex;justify-content:space-between;align-items:center;margi
 </div></section>
 
 <section class="end" id="contact">
- <img src="at-bead.jpg" alt="The designer hand-beading the gown" loading="lazy">
  <div class="t">
   <h2>Let's tell the next story together.</h2>
   <p>Magy Reda · Photography · Cinematography · Film</p>
@@ -235,8 +234,8 @@ const CH=[
  ['The atelier','Photography, lighting and color grading',[['at-sketch'],['at-pattern'],['at-chalk'],['at-profile'],['at-behind'],['at-reveal']]],
  ['The dress','Photography, lighting and color grading',[['bride-curtain'],['train'],['fitting'],['gown-front'],['corset'],['glove'],['ring-hand']]],
  ['Faces','Portraits',[['girl1-after'],['girl2-after'],['curly-front'],['curly-side'],['citadel-window'],['dumbo-2']]],
- ['Cairo','Streets & palaces',[['citadel-globes'],['yashica'],['sombrero-smoke'],['sultan-arch'],['sultan-dome'],['chandelier-after'],['manial-lamp'],['manial-portrait-cairo'],['manial-arch']]]];
-const RT={"at-sketch": 0.5625, "at-pattern": 0.5625, "at-chalk": 0.5625, "at-profile": 0.5625, "at-behind": 0.5625, "at-reveal": 0.5625, "bride-curtain": 1.5, "train": 1.5, "fitting": 1.4008, "gown-front": 1.4008, "corset": 1.5, "glove": 1.5, "ring-hand": 1.5, "girl1-after": 0.7144, "girl2-after": 0.7144, "curly-front": 0.6667, "curly-side": 0.6663, "citadel-window": 1.5, "dumbo-2": 0.5628, "citadel-globes": 0.6667, "yashica": 0.6667, "sombrero-smoke": 0.6667, "sultan-arch": 1.5009, "sultan-dome": 1.5009, "chandelier-after": 0.6667, "manial-lamp": 1.5, "manial-portrait-cairo": 1.5009, "manial-arch": 1.5};
+ ['Cairo','Streets & palaces',[['citadel-globes'],['yashica'],['lamp-shop'],['sombrero-smoke'],['sultan-arch'],['sultan-dome'],['chandelier-after'],['manial-lamp'],['manial-portrait-cairo'],['manial-arch']]]];
+const RT={"at-sketch": 0.5625, "at-pattern": 0.5625, "at-chalk": 0.5625, "at-profile": 0.5625, "at-behind": 0.5625, "at-reveal": 0.5625, "bride-curtain": 1.5, "train": 1.5, "fitting": 1.4008, "gown-front": 1.4008, "corset": 1.5, "glove": 1.5, "ring-hand": 1.5, "girl1-after": 0.7144, "girl2-after": 0.7144, "curly-front": 0.6667, "curly-side": 0.6663, "citadel-window": 1.5, "dumbo-2": 0.5628, "citadel-globes": 0.6667, "yashica": 0.6667, "lamp-shop": 0.5628, "sombrero-smoke": 0.6667, "sultan-arch": 1.5009, "sultan-dome": 1.5009, "chandelier-after": 0.6667, "manial-lamp": 1.5, "manial-portrait-cairo": 1.5009, "manial-arch": 1.5};
 const host=document.getElementById('chapters');
 host.innerHTML=CH.map(([t,s,fs],k)=>{const real=fs.filter(f=>f[0]!='|');let n=0;return `<div class="chap rv"><div class="wrap head"><div><h3>${t}</h3><span>${s}</span></div><span class="swipe">Swipe →</span><div class="ctrl"><button class="pill" data-s="${k}" data-d="-1" aria-label="Previous">←</button><button class="pill" data-s="${k}" data-d="1" aria-label="Next">→</button></div></div><div class="strip" id="s${k}" tabindex="0" aria-label="${t}">${fs.map(f=>{if(f[0]=='|')return `<div class="div"><span>${f[1]}</span><b>${f[2]}</b></div>`;n++;return `<figure data-f="${f[0]}" data-c="${t}" tabindex="0"><img src="${f[0]}.jpg" style="--r:${RT[f[0]]}" alt="${t}, frame ${n}" loading="lazy"><figcaption>${String(n).padStart(2,'0')} / ${String(real.length).padStart(2,'0')}</figcaption></figure>`}).join('')}</div></div>`}).join('');
 const toStart=()=>host.querySelectorAll('.strip').forEach(x=>{x.style.scrollSnapType='none';x.scrollLeft=0;requestAnimationFrame(()=>x.style.scrollSnapType='')});
@@ -248,7 +247,7 @@ function openLb(f){lbi.src=`${f.dataset.f}.jpg`;lbi.alt=f.dataset.c;document.get
 document.getElementById('lbx').onclick=()=>lb.close();lb.addEventListener('click',e=>{if(e.target==lb)lb.close()});
 
 /* Imagine لو */
-const SC=[['citadel-globes-wide','3/2','The colonnade','Winter light, a slow walk under the globes.'],['manial-salon','3/2','The salon','Gilded frames, window light — an engagement.'],['manial-fountain','2/3','The fountain hall','Marble, cobalt tiles, one look up.']];
+const SC=[['citadel-globes-wide','3/2','The colonnade','Winter light, a slow walk under the globes.'],['manial-salon','3/2','The salon','Gilded frames, window light — an engagement.']];
 const dev=document.getElementById('dev'),E=document.getElementById('devE'),M=document.getElementById('devM'),S=document.getElementById('devS'),hold=document.getElementById('hold'),th=document.getElementById('thumbs');
 th.innerHTML=SC.map(([f,a,t],i)=>`<button data-i="${i}" aria-current="${i==0}"><img src="${f}.jpg" alt="" loading="lazy"><span>${t}</span></button>`).join('');
 let cur=0;
