@@ -4,8 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Magy Reda — Photography</title>
+<link rel="preload" as="image" href="magy-hero.jpg" imagesrcset="magy-hero-800.jpg 800w, magy-hero.jpg 1449w" imagesizes="(max-width:860px) 100vw, 46vw" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Manrope:wght@400;500;600&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Manrope:wght@400;500;600&display=swap">
 <style>
 /* VOICE: quiet, premium, few words — the frames speak
    IDEA: a darkroom — scenes "develop", frames pull back, colour gets graded live
@@ -161,7 +163,7 @@ dialog .bar2{display:flex;justify-content:space-between;align-items:center;margi
 </div></nav>
 
 <header class="hero" id="top">
- <div class="ph"><img src="magy-hero.jpg" alt="Magy Reda holding her camera in the studio"></div>
+ <div class="ph"><img src="magy-hero.jpg" srcset="magy-hero-800.jpg 800w, magy-hero.jpg 1449w" sizes="(max-width:860px) 100vw, 46vw" fetchpriority="high" decoding="async" alt="Magy Reda holding her camera in the studio"></div>
  <div class="t"><div class="wrap">
   <h1>Magy <span>Reda</span></h1>
   <p class="roles">Photographer · Cinematographer · Filmmaker</p>
@@ -184,7 +186,7 @@ dialog .bar2{display:flex;justify-content:space-between;align-items:center;margi
 </div></section>
 
 <section class="band imagine" id="imagine" hidden><div class="wrap">
- <div class="head"><div><h2 class="lo"><img src="imagine-lo.png" alt="Imagine لو"></h2><p class="kick">We shot these rooms empty. Now picture someone in them.</p></div></div>
+ <div class="head"><div><h2 class="lo"><img src="imagine-lo.png" loading="lazy" alt="Imagine لو"></h2><p class="kick">We shot these rooms empty. Now picture someone in them.</p></div></div>
  <div class="stage rv">
   <div class="dev" id="dev" style="aspect-ratio:3/2"><img class="e" id="devE" alt=""><img class="m" id="devM" alt=""><div class="grain"></div><span class="st" id="devS">Empty frame</span></div>
   <div class="side">
